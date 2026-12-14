@@ -1,0 +1,43 @@
+{
+  "fecha_verificacion": "2026-12-14",
+  "palabra_reservada_GLOBAL": {
+    "encontrada": false,
+    "archivos_revisados": 12,
+    "detalle": "La palabra reservada 'GLOBAL' NO se encuentra en uso en ningún archivo del proyecto."
+  },
+  "contexto_bot": {
+    "actualizado": true,
+    "archivo_modificado": "src/prompts.py",
+    "institucion": "Universidad del Istmo",
+    "pais": "Panamá",
+    "carreras_pregrado": 18,
+    "posgrados_certificaciones": 10,
+    "sedes": 7,
+    "restriccion_tematicas": "SOLO temas académicos, trámites, citas e información de la Universidad del Istmo. Bloquea otros temas con mensaje estándar."
+  },
+  "base_datos": {
+    "funciona": true,
+    "archivo": "data/asistente_academico.db",
+    "tabla": "citas",
+    "prueba_insercion": true,
+    "prueba_listado": true,
+    "registros_existentes": 2
+  },
+  "configuracion": {
+    "archivo_env": ".env",
+    "llm_api_key": "CONFIGURADA (inicia con gsk_)",
+    "llm_model": "openai/gpt-oss-20b",
+    "webhook_url": "CONFIGURADA (Make.com)",
+    "validacion_config": true
+  },
+  "webhook": {
+    "funciona": true,
+    "prueba_envio": true,
+    "respuesta": "HTTP 200 OK"
+  },
+  "dependencias": {
+    "requirements_txt_actualizado": true,
+    "paquetes": ["python-dotenv", "groq", "streamlit", "requests"]
+  },
+  "estado_general": "FUNCIONAL - Listo para usar con API key y webhook configurados"
+}
