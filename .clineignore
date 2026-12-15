@@ -1,9 +1,0 @@
-Objetivo: Audita toda la carpeta de este proyecto, encuentra por qué no corre al ejecutar `[ESCRIBE AQUÍ TU COMANDO, ej: python main.py]` y corrige todos los errores hasta que funcione.
-
-Instrucciones de inspección completa y ahorro de tokens:
-1. Lista la estructura completa de archivos del proyecto (`list_files` recursivo) para ver todos los módulos, carpetas y archivos de configuración.
-2. Ejecuta primero el comando de arranque para ver el error real y úsalo como punto de partida.
-3. Revisa todos los archivos de código del proyecto (rutas, importaciones, variables de entorno, dependencias, sintaxis y lógica conectada entre archivos), sin leer archivos binarios ni carpetas de librerías.
-4. Corrige todos los problemas encontrados haciendo ediciones quirúrgicas (solo las líneas necesarias en cada archivo).
-5. Vuelve a ejecutar el proyecto en la terminal para confirmar que arranca y funciona sin errores.
-6. No pidas confirmación entre pasos ni escribas explicaciones largas mientras trabajas. Al final, dame solo un resumen breve con: la causa raíz, cada archivo que modificaste y el comando exacto para correrlo.

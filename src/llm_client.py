@@ -1,7 +1,8 @@
-
 from groq import Groq, APIConnectionError, RateLimitError, APIError
 from src.config import LLM_API_KEY, LLM_MODEL, validar_config
-from src.prompts import SYSTEM_PROMPT
+from src.prompts import construir_system_prompt
+
+INTENTOS = 3  # veces que reintenta si el modelo se confunde
 
 MSG_SIN_CONEXION = (
     "No pude conectarme con el servicio en este momento. "
@@ -24,29 +25,37 @@ def generar_respuesta(historial: list[dict]) -> str:
         return MSG_GENERAL
 
     mensajes = [
-        {"role": "system", "content": SYSTEM_PROMPT}
+        {"role": "system", "content": construir_system_prompt()}
     ] + list(historial)
 
-    try:
-        cliente = Groq(api_key=LLM_API_KEY, timeout=20)
+    cliente = Groq(api_key=LLM_API_KEY, timeout=20)
 
-        respuesta = cliente.chat.completions.create(
-            model=LLM_MODEL,
-            messages=mensajes,
-        )
+    for intento in range(1, INTENTOS + 1):
+        try:
+            respuesta = cliente.chat.completions.create(
+                model=LLM_MODEL,
+                messages=mensajes,
+                temperature=0.3,
+            )
+            contenido = respuesta.choices[0].message.content
+            if contenido and contenido.strip():
+                return contenido.strip()
+            print(f"[LLM] Respuesta vacía (intento {intento}/{INTENTOS})")
 
-    except RateLimitError:
-        return MSG_CUOTA
+        except RateLimitError as error:
+            print(f"[LLM] RateLimitError: {error}")
+            return MSG_CUOTA
 
-    except APIConnectionError:
-        return MSG_SIN_CONEXION
+        except APIConnectionError as error:
+            print(f"[LLM] APIConnectionError: {error}")
+            return MSG_SIN_CONEXION
 
-    except APIError:
-        return MSG_GENERAL
+        except APIError as error:
+            # aquí cae el error 400 cuando el modelo se confunde: reintentamos
+            print(f"[LLM] APIError (intento {intento}/{INTENTOS}): {error}")
 
-    except Exception:
-        return MSG_GENERAL
+        except Exception as error:
+            print(f"[LLM] {type(error).__name__}: {error}")
+            return MSG_GENERAL
 
-    contenido = respuesta.choices[0].message.content
-
-    return contenido.strip() if contenido else MSG_GENERAL
+    return MSG_GENERAL
