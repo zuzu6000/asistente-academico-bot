@@ -134,3 +134,5 @@ def construir_system_prompt() -> str:
     # le damos la fecha de hoy para que entienda "mañana" o "el lunes"
     hoy = date.today().strftime("%d/%m/%Y")
     return f"{SYSTEM_PROMPT}\n\nHoy es {hoy}.\n\n{REGLAS_CITA}"
+  
+  - Siempre cierra el bloque con </CITA>. Nunca lo dejes abierto.

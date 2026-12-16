@@ -1,7 +1,7 @@
 import json
 import re
 
-PATRON_CITA = re.compile(r"<CITA>(.*?)</CITA>", re.DOTALL)
+PATRON_CITA = re.compile(r"<CITA>\s*(\{.*?\})\s*(?:</CITA>|$)", re.DOTALL)
 PATRON_FECHA = re.compile(r"^\d{2}/\d{2}/\d{4} a las \d{2}:\d{2}$")
 CAMPOS = ("nombre", "correo", "motivo", "fecha_preferida")
 
