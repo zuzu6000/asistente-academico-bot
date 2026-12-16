@@ -127,6 +127,7 @@ AGENDAR CITAS POR CHAT:
 - Solo cuando el usuario confirme, responde con una confirmación corta y agrega al final, en una línea nueva y sin nada después, exactamente este bloque:
 <CITA>{"nombre": "...", "correo": "...", "motivo": "...", "fecha_preferida": "DD/MM/AAAA a las HH:MM"}</CITA>
 - Nunca escribas el bloque <CITA> antes de la confirmación ni si falta algún dato.
+- Siempre cierra el bloque con </CITA>. Nunca lo dejes abierto.
 """.strip()
 
 
@@ -135,4 +136,4 @@ def construir_system_prompt() -> str:
     hoy = date.today().strftime("%d/%m/%Y")
     return f"{SYSTEM_PROMPT}\n\nHoy es {hoy}.\n\n{REGLAS_CITA}"
   
-  - Siempre cierra el bloque con </CITA>. Nunca lo dejes abierto.
+  
